@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account | MOONI</title>
+<meta name="description" content="Sign in or create your MOONI account. Guest checkout is always available.">
+<link rel="icon" href="images/Artboard2@3x.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="account">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span data-i18n="accountPage.eyebrow">Account</span></div>
+      <h1 data-i18n="accountPage.heading">My Account</h1>
+    </div>
+  </section>
+
+  <section class="section-pad narrow" style="padding-top: var(--space-lg); padding-bottom: var(--space-lg);">
+    <div class="container narrow">
+      <div class="auth-tabs">
+        <button type="button" class="is-active" data-auth-tab="login" data-i18n="accountPage.loginTab">Sign In</button>
+        <button type="button" data-auth-tab="register" data-i18n="accountPage.registerTab">Create Account</button>
+      </div>
+
+      <form class="auth-panel is-active" id="loginPanel" data-mock-form>
+        <div class="form-group">
+          <label for="loginEmail" data-i18n="accountPage.email">Email</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="accountPage.password">Password</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="accountPage.loginCta">Sign In</button>
+        <div class="form-success" data-form-success hidden tabindex="-1" data-i18n="accountPage.logoutNote">This is a front-end demo — no real account exists yet.</div>
+      </form>
+
+      <form class="auth-panel" id="registerPanel" data-mock-form>
+        <div class="form-group">
+          <label for="regName" data-i18n="accountPage.fullName">Full Name</label>
+          <input type="text" id="regName" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail" data-i18n="accountPage.email">Email</label>
+          <input type="email" id="regEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword" data-i18n="accountPage.password">Password</label>
+          <input type="password" id="regPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="regConfirm" data-i18n="accountPage.confirmPassword">Confirm Password</label>
+          <input type="password" id="regConfirm" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="accountPage.registerCta">Create Account</button>
+        <div class="form-success" data-form-success hidden tabindex="-1" data-i18n="accountPage.logoutNote">This is a front-end demo — no real account exists yet.</div>
+      </form>
+
+      <p class="guest-note">
+        <span data-i18n="accountPage.guestNote">You don't need an account to shop — guest checkout is always available.</span>
+        <br>
+        <a href="shop.html" class="btn btn-outline-dark btn-sm mt-lg" data-i18n="accountPage.guestCta">Checkout as Guest</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Preview</span>
+        <h2 data-i18n="accountPage.heading">My Account</h2>
+      </div>
+      <div class="account-layout reveal">
+        <nav class="account-nav" aria-label="Account navigation">
+          <button type="button" class="is-active" data-account-tab="orders" data-i18n="accountPage.navOrders">Orders</button>
+          <button type="button" data-account-tab="status" data-i18n="accountPage.navStatus">Order Status</button>
+          <button type="button" data-account-tab="addresses" data-i18n="accountPage.navAddresses">Addresses</button>
+          <button type="button" data-account-tab="profile" data-i18n="accountPage.navProfile">Profile</button>
+          <button type="button" data-account-tab="logout" data-i18n="accountPage.navLogout">Logout</button>
+        </nav>
+        <div>
+          <div class="account-panel is-active" data-account-panel="orders">
+            <p data-i18n="accountPage.ordersEmpty">No orders yet — your MOONI order history will appear here.</p>
+          </div>
+          <div class="account-panel" data-account-panel="status">
+            <p data-i18n="accountPage.statusEmpty">Order status tracking will appear here once you place an order.</p>
+          </div>
+          <div class="account-panel" data-account-panel="addresses">
+            <p data-i18n="accountPage.addressesEmpty">No saved addresses yet.</p>
+            <button type="button" class="btn btn-outline-dark btn-sm mt-lg" data-i18n="accountPage.addAddress">Add Address</button>
+          </div>
+          <div class="account-panel" data-account-panel="profile">
+            <p data-i18n="accountPage.profileNote">Profile details will be editable here.</p>
+          </div>
+          <div class="account-panel" data-account-panel="logout">
+            <p data-i18n="accountPage.logoutNote">This is a front-end demo — no real account exists yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll("[data-auth-tab]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll("[data-auth-tab]").forEach(function (t) { t.classList.remove("is-active"); });
+      document.querySelectorAll(".auth-panel").forEach(function (p) { p.classList.remove("is-active"); });
+      tab.classList.add("is-active");
+      document.getElementById(tab.getAttribute("data-auth-tab") + "Panel").classList.add("is-active");
+    });
+  });
+  document.querySelectorAll("[data-account-tab]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll("[data-account-tab]").forEach(function (t) { t.classList.remove("is-active"); });
+      document.querySelectorAll("[data-account-panel]").forEach(function (p) { p.classList.remove("is-active"); });
+      tab.classList.add("is-active");
+      document.querySelector('[data-account-panel="' + tab.getAttribute("data-account-tab") + '"]').classList.add("is-active");
+    });
+  });
+</script>
+</body>
+</html>

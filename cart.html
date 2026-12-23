@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart | MOONI</title>
+<meta name="description" content="Your MOONI shopping cart.">
+<link rel="icon" href="images/Artboard2@3x.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span data-i18n="cartPage.eyebrow">Your Bag</span></div>
+      <h1 data-i18n="cartPage.heading">Shopping Cart</h1>
+    </div>
+  </section>
+
+  <section class="section-pad" style="padding-top: var(--space-lg);">
+    <div class="container">
+
+      <div id="cartEmpty" class="empty-state" hidden>
+        <h2 data-i18n="cartPage.emptyTitle">Your cart is empty</h2>
+        <p style="margin-top:0.6rem;" data-i18n="cartPage.emptyBody">Looks like you haven't added anything yet.</p>
+        <a href="shop.html" class="btn btn-primary mt-lg" data-i18n="cartPage.emptyCta">Continue Shopping</a>
+      </div>
+
+      <div id="cartFilled" class="cart-layout" hidden>
+        <div>
+          <div id="cartLines"></div>
+          <a href="shop.html" class="btn btn-outline-dark btn-sm mt-lg" data-i18n="cartPage.continueShopping">Continue Shopping</a>
+        </div>
+        <div class="summary-box">
+          <h3 data-i18n="cartPage.eyebrow" style="margin-bottom:var(--space-md);">Your Bag</h3>
+          <div id="cartDeliveryBanner" class="delivery-banner"></div>
+          <div class="summary-row">
+            <span data-i18n="cartPage.subtotal">Subtotal</span>
+            <span id="cartSubtotal">AED 0.00</span>
+          </div>
+          <div class="summary-row">
+            <span data-i18n="cartPage.delivery">Delivery</span>
+            <span id="cartDelivery">Standard delivery</span>
+          </div>
+          <div class="summary-row total">
+            <span data-i18n="cartPage.total">Total</span>
+            <span id="cartTotal">AED 0.00</span>
+          </div>
+          <p class="form-note" data-i18n="cartPage.shippingNote">Free delivery on 3 or more packs (mix &amp; match M–L and L–XL).</p>
+          <a href="checkout.html" class="btn btn-primary btn-block mt-lg" data-i18n="cartPage.checkout">Checkout</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  function currentLang() {
+    return document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+  }
+
+  function render() {
+    var lang = currentLang();
+    var cart = MOONI_getCart();
+    var emptyEl = document.getElementById("cartEmpty");
+    var filledEl = document.getElementById("cartFilled");
+
+    if (!cart.length) {
+      emptyEl.hidden = false;
+      filledEl.hidden = true;
+      return;
+    }
+    emptyEl.hidden = true;
+    filledEl.hidden = false;
+
+    var linesEl = document.getElementById("cartLines");
+    linesEl.innerHTML = "";
+    var subtotal = 0;
+    var totalPacks = 0;
+    var minFree = (window.MOONI_PRICING && window.MOONI_PRICING.freeDeliveryMinQty) || 3;
+    function fmt(n) {
+      return window.MOONI_PRICING ? window.MOONI_PRICING.formatPrice(n, lang) : ("AED " + n.toFixed(2));
+    }
+
+    cart.forEach(function (item) {
+      var product = MOONI_PRODUCTS.find(function (p) { return p.id === item.id; });
+      if (!product) return;
+      var lineTotal = product.price * item.qty;
+      subtotal += lineTotal;
+      totalPacks += item.qty;
+
+      var line = document.createElement("div");
+      line.className = "cart-line";
+      line.innerHTML =
+        '<img class="cart-thumb" src="' + (product.image || 'images/mooni-box.jpg') + '" alt="' + product.name[lang] + '">' +
+        '<div class="cart-line-info">' +
+        '  <h3><a href="product.html?id=' + product.id + '">' + product.name[lang] + '</a></h3>' +
+        '  <div class="meta">' + (lang === "ar" ? "المقاس" : "Size") + ': ' + product.size + ' · ' + fmt(product.price) + ' × ' + item.qty + '</div>' +
+        '  <div class="qty-stepper mt-lg" style="margin-top:0.6rem;">' +
+        '    <button type="button" data-qty-minus="' + product.id + '" aria-label="Decrease quantity">&minus;</button>' +
+        '    <span>' + item.qty + '</span>' +
+        '    <button type="button" data-qty-plus="' + product.id + '" aria-label="Increase quantity">&plus;</button>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="cart-line-actions">' +
+        '  <span class="cart-line-price">' + fmt(lineTotal) + '</span>' +
+        '  <button type="button" class="remove-link" data-remove="' + product.id + '">' + (lang === "ar" ? "إزالة" : "Remove") + '</button>' +
+        '</div>';
+      linesEl.appendChild(line);
+    });
+
+    var isFree = totalPacks >= minFree;
+    var banner = document.getElementById("cartDeliveryBanner");
+    if (banner) {
+      banner.classList.toggle("is-free", isFree);
+      if (isFree) {
+        banner.textContent = lang === "ar"
+          ? "تهانينا! لقد حصلتِ على توصيل مجاني (" + totalPacks + " عبوات) ✓"
+          : "FREE delivery unlocked (" + totalPacks + " packs) ✓";
+      } else {
+        var left = minFree - totalPacks;
+        banner.textContent = lang === "ar"
+          ? "أضيفي " + left + " عبوة إضافية للحصول على توصيل مجاني!"
+          : "Add " + left + " more pack" + (left > 1 ? "s" : "") + " to unlock FREE delivery!";
+      }
+    }
+
+    document.getElementById("cartSubtotal").textContent = fmt(subtotal);
+    var delEl = document.getElementById("cartDelivery");
+    if (delEl) {
+      delEl.textContent = isFree
+        ? (lang === "ar" ? "مجاني" : "FREE")
+        : (lang === "ar" ? "توصيل قياسي" : "Standard delivery");
+      delEl.className = isFree ? "free-badge" : "";
+    }
+    document.getElementById("cartTotal").textContent = fmt(subtotal);
+  }
+
+  document.addEventListener("click", function (e) {
+    var minus = e.target.closest("[data-qty-minus]");
+    var plus = e.target.closest("[data-qty-plus]");
+    var remove = e.target.closest("[data-remove]");
+    if (minus) {
+      var cart1 = MOONI_getCart();
+      var item1 = cart1.find(function (i) { return i.id === minus.getAttribute("data-qty-minus"); });
+      if (item1) MOONI_updateQty(item1.id, item1.qty - 1);
+    }
+    if (plus) {
+      var cart2 = MOONI_getCart();
+      var item2 = cart2.find(function (i) { return i.id === plus.getAttribute("data-qty-plus"); });
+      if (item2) MOONI_updateQty(item2.id, item2.qty + 1);
+    }
+    if (remove) {
+      MOONI_removeFromCart(remove.getAttribute("data-remove"));
+    }
+  });
+
+  document.addEventListener("mooni:cartchange", render);
+  document.addEventListener("mooni:langchange", render);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>

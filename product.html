@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOONI Product</title>
+<meta name="description" content="MOONI product details — size, benefits, and care information. Placeholder content, editable later.">
+<link rel="icon" href="images/Artboard2@3x.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="container" style="padding-top: var(--space-md);">
+    <div class="breadcrumb" style="justify-content:flex-start; color: var(--ink-faint);">
+      <a href="index.html" style="color:var(--lavender-ink);">Home</a><span>/</span>
+      <a href="shop.html" data-i18n="nav.shop" style="color:var(--lavender-ink);">Shop</a><span>/</span>
+      <span id="crumbName">MOONI</span>
+    </div>
+  </div>
+
+  <section class="section-pad" style="padding-top: var(--space-md);">
+    <div class="container product-detail">
+      <div class="product-gallery reveal">
+        <div class="product-gallery-main">
+          <span class="product-media-badge" id="gallerySizeBadge">M–L · 7 Pants</span>
+          <img id="galleryMainImg" src="images/mooni-box.jpg" alt="MOONI Disposable Period Panty">
+        </div>
+        <div class="product-gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <div class="product-info reveal">
+        <span class="product-size-tag size-pill" id="productSize">M–L</span>
+        <h1 id="productName">MOONI M–L</h1>
+        <p class="desc" id="productDesc">Disposable period panty with 360° coverage for worry-free overnight comfort. Pack of 7 pants.</p>
+        <span class="price" id="productPrice">AED 34.99 <span class="unit">/ pack</span></span>
+
+        <ul class="product-benefits" id="productBenefits"></ul>
+
+        <div class="size-switcher" role="group" aria-label="Select size">
+          <span class="size-switcher-label" data-i18n="products.size">Size</span>
+          <button type="button" class="size-option-btn" data-size-id="ml">M–L</button>
+          <button type="button" class="size-option-btn" data-size-id="lxl">L–XL</button>
+        </div>
+
+        <div class="bundle-options" role="group" aria-label="Select bundle">
+          <button type="button" class="bundle-card" id="bundleSingleBtn" data-bundle-qty="1">
+            <span class="bundle-card-title" id="bundleSingleTitle">1 Pack</span>
+            <span class="bundle-card-price" id="bundleSinglePrice">AED 34.99</span>
+            <span class="bundle-card-sub" id="bundleSingleSub">Standard delivery</span>
+          </button>
+          <button type="button" class="bundle-card is-active" id="bundleThreeBtn" data-bundle-qty="3">
+            <span class="bundle-card-title" id="bundleThreeTitle">3 Packs Bundle</span>
+            <span class="bundle-card-price" id="bundleThreePrice">AED 104.97</span>
+            <span class="bundle-card-tag" id="bundleThreeTag">FREE Delivery ✓</span>
+          </button>
+        </div>
+
+        <div class="qty-row">
+          <span data-i18n="product.quantity" style="font-weight:600; font-size:0.9rem;">Quantity</span>
+          <div class="qty-stepper">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <span id="qtyValue">3</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">&plus;</button>
+          </div>
+          <span id="qtyDeliveryHint" class="free-badge" style="font-size:0.84rem;">FREE Delivery ✓</span>
+        </div>
+
+        <div class="product-cta-row">
+          <button type="button" class="btn btn-primary" id="addToCartBtn">Add 3 to Cart — AED 104.97</button>
+          <a href="checkout.html" class="btn btn-outline-dark" id="buyNowBtn" data-i18n="product.buyNow">Buy Now</a>
+        </div>
+
+        <ul class="info-list">
+          <li id="packInfo">Pack size: [X] pieces — placeholder</li>
+          <li data-i18n="product.deliveryBody">[Delivery information — timelines and coverage areas — will be added later.]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-cream detail-tabs">
+    <div class="container narrow-md">
+      <div class="faq-list">
+        <div class="faq-item" data-open="true">
+          <button class="faq-question" aria-expanded="true"><span data-i18n="product.tabDescription">Description</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer" style="max-height:400px;"><p data-i18n="product.descBody">[Full product description placeholder.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabBenefits">Key Benefits</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p><span data-i18n="products.benefit1">Ultra-soft</span> · <span data-i18n="products.benefit2">Breathable</span> · <span data-i18n="products.benefit3">Long-lasting</span></p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabDetails">Product Details</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.detailsBody">[Product detail placeholder.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabSize">Size Information</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.sizeBody">[Size information will be added later.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabMaterials">Materials</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.materialsBody">[Materials list will be added once confirmed.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabHowTo">How to Use</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.howToBody">[How-to-use instructions will be added later.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabCare">Care &amp; Storage</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.careBody">[Care and storage information will be added later, if applicable.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabDelivery">Delivery</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="product.deliveryBody">[Delivery information will be added later.]</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="product.tabReturns">Returns</span><span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer"><p><span data-i18n="product.returnsBody">[Returns information will be added later. See our </span><a href="returns-policy.html" data-i18n="product.returnsLink" style="color:var(--lavender-ink); text-decoration:underline;">Return &amp; Refund Policy</a>.</p></div>
+        </div>
+        <div class="faq-item" data-open="false">
+          <button class="faq-question" aria-expanded="false"><span data-i18n="product.tabFaq">FAQ</span><span class="faq-icon" aria-hidden="true"></span></button>
+          <div class="faq-answer"><p data-i18n="faq.a3">A detailed size guide will be added soon to help you choose confidently. Full answer placeholder.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 data-i18n="product.relatedHeading">You may also like</h2>
+      </div>
+      <div class="product-grid" id="relatedProduct"></div>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-add-bar" id="stickyAddBar">
+  <div>
+    <div id="stickyName" style="font-weight:600; font-size:0.9rem;">MOONI M–L</div>
+    <div id="stickyPrice" class="price" style="font-size:1rem;">AED 104.97</div>
+  </div>
+  <button type="button" class="btn btn-primary btn-sm" id="stickyAddBtn">Add 3 Packs</button>
+</div>
+
+<div id="site-footer" class="site-footer"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var currentId = params.get("id") || "ml";
+  var product = MOONI_PRODUCTS.find(function (p) { return p.id === currentId; }) || MOONI_PRODUCTS[0];
+  var activeImgIndex = 0;
+  var qty = (window.MOONI_PRICING && window.MOONI_PRICING.defaultQty) || 3;
+
+  function currentLang() {
+    return document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+  }
+
+  function formatPrice(amount, lang) {
+    if (window.MOONI_PRICING) return window.MOONI_PRICING.formatPrice(amount, lang);
+    return "AED " + Number(amount || 0).toFixed(2);
+  }
+
+  function updateQtyUI() {
+    var lang = currentLang();
+    var minFree = (window.MOONI_PRICING && window.MOONI_PRICING.freeDeliveryMinQty) || 3;
+    var total = product.price * qty;
+    var totalStr = formatPrice(total, lang);
+
+    document.getElementById("qtyValue").textContent = String(qty);
+    document.getElementById("stickyPrice").textContent = totalStr + (qty >= minFree ? (lang === "ar" ? " · توصيل مجاني" : " · Free Delivery") : "");
+
+    var addBtn = document.getElementById("addToCartBtn");
+    var stickyBtn = document.getElementById("stickyAddBtn");
+    if (addBtn) {
+      addBtn.textContent = lang === "ar"
+        ? "أضيفي " + qty + " للسلة — " + totalStr
+        : "Add " + qty + " to Cart — " + totalStr;
+    }
+    if (stickyBtn) {
+      stickyBtn.textContent = lang === "ar"
+        ? "أضيفي " + qty + " للسلة"
+        : "Add " + qty + " to Cart";
+    }
+
+    var hint = document.getElementById("qtyDeliveryHint");
+    if (hint) {
+      if (qty >= minFree) {
+        hint.className = "free-badge";
+        hint.textContent = lang === "ar" ? "توصيل مجاني ✓" : "FREE Delivery ✓";
+      } else {
+        var left = minFree - qty;
+        hint.className = "";
+        hint.style.color = "var(--ink-faint)";
+        hint.textContent = lang === "ar"
+          ? "أضيفي " + left + " للحصول على توصيل مجاني"
+          : "Add " + left + " more for FREE delivery";
+      }
+    }
+
+    var singleBtn = document.getElementById("bundleSingleBtn");
+    var threeBtn = document.getElementById("bundleThreeBtn");
+    if (singleBtn) singleBtn.classList.toggle("is-active", qty < minFree);
+    if (threeBtn) threeBtn.classList.toggle("is-active", qty >= minFree);
+  }
+
+  function renderGallery(lang) {
+    var gallery = product.gallery || [{ src: product.image, alt: product.name }];
+    if (activeImgIndex >= gallery.length) activeImgIndex = 0;
+
+    var mainImg = document.getElementById("galleryMainImg");
+    var activeItem = gallery[activeImgIndex];
+    mainImg.src = activeItem.src;
+    mainImg.alt = activeItem.alt[lang] || product.name[lang];
+
+    var badge = document.getElementById("gallerySizeBadge");
+    if (badge) {
+      badge.textContent = product.size + (lang === "ar" ? " · 7 قطع" : " · 7 Pants");
+    }
+
+    var thumbsEl = document.getElementById("galleryThumbs");
+    thumbsEl.innerHTML = "";
+    gallery.forEach(function (item, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "product-thumb-btn" + (idx === activeImgIndex ? " is-active" : "");
+      btn.setAttribute("aria-label", item.alt[lang] || product.name[lang]);
+      btn.innerHTML = '<img src="' + item.src + '" alt="' + (item.alt[lang] || product.name[lang]) + '">';
+      btn.addEventListener("click", function () {
+        activeImgIndex = idx;
+        renderGallery(currentLang());
+      });
+      thumbsEl.appendChild(btn);
+    });
+  }
+
+  function renderProduct() {
+    var lang = currentLang();
+    var otherProduct = MOONI_PRODUCTS.find(function (p) { return p.id !== product.id; });
+    var name = product.name[lang];
+    document.title = name + " | MOONI";
+    document.getElementById("crumbName").textContent = name;
+    document.getElementById("productName").textContent = name;
+    document.getElementById("productSize").textContent = product.size;
+    document.getElementById("productDesc").textContent = product.shortDesc[lang];
+    document.getElementById("productPrice").innerHTML =
+      formatPrice(product.price, lang) + ' <span class="unit">' + (lang === "ar" ? "/ للعبوة" : "/ pack") + '</span>';
+    document.getElementById("stickyName").textContent = name;
+
+    document.getElementById("bundleSingleTitle").textContent = lang === "ar" ? "عبوة واحدة" : "1 Pack";
+    document.getElementById("bundleSinglePrice").textContent = formatPrice(product.price, lang);
+    document.getElementById("bundleSingleSub").textContent = lang === "ar" ? "توصيل قياسي" : "Standard delivery";
+    document.getElementById("bundleThreeTitle").textContent = lang === "ar" ? "باقة 3 عبوات" : "3 Packs Bundle";
+    document.getElementById("bundleThreePrice").textContent = formatPrice(product.price * 3, lang);
+    document.getElementById("bundleThreeTag").textContent = lang === "ar" ? "توصيل مجاني ✓" : "FREE Delivery ✓";
+
+    updateQtyUI();
+
+    document.querySelectorAll("[data-size-id]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-size-id") === product.id);
+    });
+
+    renderGallery(lang);
+
+    var packLabel = lang === "ar" ? "حجم العبوة: " : "Pack size: ";
+    var packText = typeof product.pack === "string" ? product.pack : product.pack[lang];
+    document.getElementById("packInfo").textContent = packLabel + packText;
+
+    var benefitsEl = document.getElementById("productBenefits");
+    benefitsEl.innerHTML = "";
+    product.benefits[lang].forEach(function (b) {
+      var li = document.createElement("li");
+      li.textContent = b;
+      benefitsEl.appendChild(li);
+    });
+
+    if (otherProduct) {
+      var oName = otherProduct.name[lang];
+      var relWrap = document.getElementById("relatedProduct");
+      var badgeText = otherProduct.size + (lang === "ar" ? " · 7 قطع" : " · 7 Pants");
+      relWrap.innerHTML =
+        '<article class="product-card reveal is-visible">' +
+        '  <a href="product.html?id=' + otherProduct.id + '" class="product-media">' +
+        '    <span class="product-media-badge">' + badgeText + '</span>' +
+        '    <img class="img-primary" src="' + otherProduct.image + '" alt="' + oName + '">' +
+        '    <img class="img-hover" src="' + (otherProduct.hoverImage || otherProduct.image) + '" alt="' + oName + '">' +
+        '  </a>' +
+        '  <div class="product-card-body">' +
+        '    <span class="product-size-tag">' + otherProduct.size + '</span>' +
+        '    <h3><a href="product.html?id=' + otherProduct.id + '">' + oName + '</a></h3>' +
+        '    <p class="desc">' + otherProduct.shortDesc[lang] + '</p>' +
+        '    <div class="product-card-footer">' +
+        '      <span class="price">' + formatPrice(otherProduct.price, lang) + ' <span class="unit">' + (lang === "ar" ? "/ للعبوة" : "/ pack") + '</span></span>' +
+        '      <button type="button" class="btn btn-primary btn-sm" data-add-to-cart="' + otherProduct.id + '" data-qty="3">' + (lang === "ar" ? "أضيفي 3 عبوات" : "Add 3 Packs") + '</button>' +
+        '    </div>' +
+        '  </div>' +
+        '</article>';
+    }
+  }
+
+  document.querySelectorAll("[data-size-id]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var nextId = btn.getAttribute("data-size-id");
+      var nextProd = MOONI_PRODUCTS.find(function (p) { return p.id === nextId; });
+      if (!nextProd) return;
+      product = nextProd;
+      activeImgIndex = 0;
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "product.html?id=" + product.id);
+        }
+      } catch (e) {}
+      renderProduct();
+    });
+  });
+
+  document.querySelectorAll("[data-bundle-qty]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      qty = Number(btn.getAttribute("data-bundle-qty")) || 3;
+      updateQtyUI();
+    });
+  });
+
+  document.getElementById("qtyMinus").addEventListener("click", function () {
+    if (qty > 1) { qty--; updateQtyUI(); }
+  });
+  document.getElementById("qtyPlus").addEventListener("click", function () {
+    qty++; updateQtyUI();
+  });
+
+  function addToCart(btn) {
+    MOONI_addToCart(product.id, qty);
+    if (window.MOONI_flashButtonAdded) window.MOONI_flashButtonAdded(btn);
+  }
+  document.getElementById("addToCartBtn").addEventListener("click", function () { addToCart(this); });
+  document.getElementById("stickyAddBtn").addEventListener("click", function () { addToCart(this); });
+  document.getElementById("buyNowBtn").addEventListener("click", function () {
+    MOONI_addToCart(product.id, qty, { silent: true });
+  });
+
+  var stickyBar = document.getElementById("stickyAddBar");
+  var ctaRow = document.querySelector(".product-cta-row");
+  if ("IntersectionObserver" in window && ctaRow) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { stickyBar.classList.toggle("is-visible", !entry.isIntersecting); });
+    }).observe(ctaRow);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderProduct);
+  } else {
+    renderProduct();
+  }
+  document.addEventListener("mooni:langchange", renderProduct);
+})();
+</script>
+</body>
+</html>

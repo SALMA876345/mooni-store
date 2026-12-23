@@ -10,7 +10,7 @@
       account: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1.6-3.8 5-5.6 7.5-5.6s5.9 1.8 7.5 5.6" stroke-linecap="round"/></svg>',
       bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 8.5h11l.9 11.2a1.5 1.5 0 01-1.5 1.6H7.1a1.5 1.5 0 01-1.5-1.6l.9-11.2z"/><path d="M9 8.5V7a3 3 0 016 0v1.5" stroke-linecap="round"/></svg>',
       instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none"/></svg>',
-      tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M15.8 3.2c.5 2 1.9 3.4 3.9 3.7v2.9c-1.4 0-2.8-.4-3.9-1.1v6.4c0 3.2-2.6 5.4-5.5 5.4-2.9 0-5.5-2.2-5.5-5.4 0-3.1 2.5-5.4 5.5-5.4.4 0 .8 0 1.1.1v3c-.3-.1-.7-.2-1.1-.2-1.4 0-2.5 1.1-2.5 2.5 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.7V3.2h2.8z"/></svg>'
+      whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 01-11.8 7l-3.7 1 1-3.6A8 8 0 1120 11.5z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.3l1.1.5c.3.1.4.4.3.7l-.4.8c.5.9 1.3 1.7 2.2 2.2l.8-.4c.3-.1.6 0 .7.3l.5 1.1c.1.3.1.6-.3.8-.7.4-1.7.5-2.6.1-1.9-.8-3.8-2.7-4.6-4.6-.4-.9-.3-1.9.1-2.6z"/></svg>'
     };
     return icons[name] || "";
   }
@@ -88,7 +88,7 @@
           <p data-i18n="footer.about">Premium feminine care designed for comfort, confidence, and everyday softness.</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/mooni.ae" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mooni.ae">${svgIcon("instagram")}</a>
-            <a href="#" aria-label="TikTok">${svgIcon("tiktok")}</a>
+            <a href="https://wa.me/971544762353" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +971 54 476 2353">${svgIcon("whatsapp")}</a>
           </div>
         </div>
         <div class="footer-col">

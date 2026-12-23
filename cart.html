@@ -123,18 +123,21 @@
     });
 
     var isFree = totalPacks >= minFree;
+    var shippingFee = (window.MOONI_PRICING && Number(window.MOONI_PRICING.shippingFee)) || 25;
+    var shippingCost = isFree ? 0 : shippingFee;
+    var grandTotal = subtotal + shippingCost;
     var banner = document.getElementById("cartDeliveryBanner");
     if (banner) {
       banner.classList.toggle("is-free", isFree);
       if (isFree) {
         banner.textContent = lang === "ar"
           ? "تهانينا! لقد حصلتِ على توصيل مجاني (" + totalPacks + " عبوات) ✓"
-          : "FREE delivery unlocked (" + totalPacks + " packs) ✓";
+          : "FREE UAE delivery unlocked (" + totalPacks + " packs) ✓";
       } else {
         var left = minFree - totalPacks;
         banner.textContent = lang === "ar"
-          ? "أضيفي " + left + " عبوة إضافية للحصول على توصيل مجاني!"
-          : "Add " + left + " more pack" + (left > 1 ? "s" : "") + " to unlock FREE delivery!";
+          ? "رسوم التوصيل 25 درهم لجميع الإمارات · أضيفي " + left + " عبوة للتوصيل المجاني!"
+          : "AED 25 UAE delivery · Add " + left + " more pack" + (left > 1 ? "s" : "") + " for FREE delivery!";
       }
     }
 
@@ -143,10 +146,10 @@
     if (delEl) {
       delEl.textContent = isFree
         ? (lang === "ar" ? "مجاني" : "FREE")
-        : (lang === "ar" ? "توصيل قياسي" : "Standard delivery");
+        : fmt(shippingCost);
       delEl.className = isFree ? "free-badge" : "";
     }
-    document.getElementById("cartTotal").textContent = fmt(subtotal);
+    document.getElementById("cartTotal").textContent = fmt(grandTotal);
   }
 
   document.addEventListener("click", function (e) {

@@ -8,6 +8,7 @@ const MOONI_PRICING = {
   unitPrice: 34.99,
   defaultQty: 3,
   freeDeliveryMinQty: 3,
+  shippingFee: 25,
   formatPrice: function (amount, lang) {
     const val = Number(amount || 0).toFixed(2);
     return lang === "ar" ? val + " درهم" : "AED " + val;

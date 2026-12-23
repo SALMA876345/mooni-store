@@ -96,13 +96,10 @@
         <h3 data-i18n="checkoutPage.summaryHeading" style="margin-bottom: var(--space-md);">Order Summary</h3>
         <div id="checkoutDeliveryBanner" class="delivery-banner" hidden></div>
         <div id="checkoutLines"></div>
-        <div class="promo-row">
-          <input type="text" data-i18n-attr="placeholder:checkoutPage.promoPlaceholder" placeholder="Promo code">
-          <button type="button" class="btn btn-outline-dark btn-sm" data-i18n="checkoutPage.applyPromo">Apply</button>
-        </div>
         <div class="summary-row"><span data-i18n="checkoutPage.subtotal">Subtotal</span><span id="checkoutSubtotal">AED 0.00</span></div>
-        <div class="summary-row"><span data-i18n="checkoutPage.shipping">Shipping</span><span id="checkoutShipping" data-i18n="checkoutPage.shippingTbd">Calculated later</span></div>
+        <div class="summary-row"><span data-i18n="checkoutPage.shipping">UAE Delivery</span><span id="checkoutShipping">AED 25.00</span></div>
         <div class="summary-row total"><span data-i18n="checkoutPage.total">Total</span><span id="checkoutTotal">AED 0.00</span></div>
+        <p class="form-note" style="margin-top:0.8rem; font-size:0.8rem;" data-i18n="checkoutPage.noReturnNote">For hygiene safety, all MOONI sales are final (no returns). Promo codes can be applied on Stripe Checkout.</p>
       </div>
     </div>
   </section>
@@ -149,13 +146,21 @@
       });
     });
     var minFree = (window.MOONI_PRICING && window.MOONI_PRICING.freeDeliveryMinQty) || 3;
+    var shippingFee = (window.MOONI_PRICING && Number(window.MOONI_PRICING.shippingFee)) || 25;
+    var isFreeDelivery = totalPacks >= minFree;
+    var shippingCost = items.length ? (isFreeDelivery ? 0 : shippingFee) : 0;
+    var grandTotal = subtotal + shippingCost;
     return {
       items: items,
       subtotal: subtotal,
+      shippingCost: shippingCost,
+      grandTotal: grandTotal,
       totalPacks: totalPacks,
       minFree: minFree,
-      isFreeDelivery: totalPacks >= minFree,
-      formattedTotal: fmt(subtotal, lang)
+      isFreeDelivery: isFreeDelivery,
+      formattedSubtotal: fmt(subtotal, lang),
+      formattedShipping: isFreeDelivery ? (lang === "ar" ? "مجاني" : "FREE") : fmt(shippingCost, lang),
+      formattedTotal: fmt(grandTotal, lang)
     };
   }
 
@@ -174,11 +179,13 @@
     });
     if (lang === "ar") {
       return [
-        "طلب MOONI — رقم المرجع: " + order.ref,
+        "طلب MOONI — رقم الفاتورة: INV-" + order.ref,
         "المنتجات:",
         lines.join("\n"),
-        "الإجمالي: " + fmt(order.subtotal, "ar") + " (" + (order.isFreeDelivery ? "توصيل مجاني" : "توصيل قياسي") + ")",
-        "طريقة الدفع: الدفع الإلكتروني (رابط الدفع)",
+        "المجموع الفرعي: " + fmt(order.subtotal, "ar"),
+        "التوصيل داخل الإمارات: " + (order.isFreeDelivery ? "مجاني (3 عبوات فأكثر)" : fmt(order.shippingCost || 25, "ar")),
+        "الإجمالي النهائي: " + fmt(order.grandTotal || order.subtotal, "ar"),
+        "طريقة الدفع: الدفع الإلكتروني فقط (رابط Stripe)",
         "الاسم: " + order.customer.name,
         "الهاتف: " + order.customer.phone,
         "البريد: " + order.customer.email,
@@ -187,10 +194,12 @@
       ].filter(Boolean).join("\n");
     }
     return [
-      "MOONI Order — Ref: " + order.ref,
+      "MOONI Order — Invoice: INV-" + order.ref,
       "Items:",
       lines.join("\n"),
-      "Total: " + fmt(order.subtotal, "en") + " (" + (order.isFreeDelivery ? "FREE Delivery" : "Standard Delivery") + ")",
+      "Subtotal: " + fmt(order.subtotal, "en"),
+      "UAE Delivery: " + (order.isFreeDelivery ? "FREE (3+ packs)" : fmt(order.shippingCost || 25, "en")),
+      "Grand Total: " + fmt(order.grandTotal || order.subtotal, "en"),
       "Payment: Online Payment Link (No Cash on Delivery)",
       "Name: " + order.customer.name,
       "Phone: " + order.customer.phone,
@@ -216,7 +225,7 @@
     if (payUrl) {
       box.innerHTML =
         "<strong>" + (isAr ? "تم تجهيز الفاتورة والطلب — جاري تحويلك لرابط الدفع الآمن" : "Order invoice ready — proceed to secure online payment") + "</strong>" +
-        "<p class=\"order-ref-line\">" + (isAr ? "رقم الفاتورة:" : "Invoice No.:") + " <code>INV-" + order.ref + "</code> · <strong>" + fmt(order.subtotal, lang) + "</strong></p>" +
+        "<p class=\"order-ref-line\">" + (isAr ? "رقم الفاتورة:" : "Invoice No.:") + " <code>INV-" + order.ref + "</code> · <strong>" + fmt(order.grandTotal || order.subtotal, lang) + "</strong></p>" +
         "<ul class=\"order-confirm-list\">" + itemsHtml + "</ul>" +
         "<p id=\"orderEmailStatus\" class=\"order-email-status\" style=\"margin-top:0.4rem; font-size:0.82rem; color:var(--ink-faint);\">" +
         (isAr ? "جاري إرسال الفاتورة وتفاصيل الطلب إلى بريد موني..." : "Sending order invoice to MOONI email...") +
@@ -289,20 +298,20 @@
         banner.hidden = false;
         banner.classList.toggle("is-free", summary.isFreeDelivery);
         banner.textContent = summary.isFreeDelivery
-          ? (lang === "ar" ? "توصيل مجاني (" + summary.totalPacks + " عبوات) ✓" : "FREE delivery applied (" + summary.totalPacks + " packs) ✓")
-          : (lang === "ar" ? "أضيفي " + (summary.minFree - summary.totalPacks) + " عبوة للحصول على توصيل مجاني" : "Add " + (summary.minFree - summary.totalPacks) + " more pack" + (summary.minFree - summary.totalPacks > 1 ? "s" : "") + " for FREE delivery");
+          ? (lang === "ar" ? "توصيل مجاني لجميع الإمارات (" + summary.totalPacks + " عبوات) ✓" : "FREE UAE delivery applied (" + summary.totalPacks + " packs) ✓")
+          : (lang === "ar" ? "رسوم التوصيل 25 درهم لجميع الإمارات · أضيفي " + (summary.minFree - summary.totalPacks) + " عبوة للتوصيل المجاني" : "AED 25 UAE delivery · Add " + (summary.minFree - summary.totalPacks) + " more pack" + (summary.minFree - summary.totalPacks > 1 ? "s" : "") + " for FREE delivery");
       }
     }
 
     var shipEl = document.getElementById("checkoutShipping");
     if (shipEl) {
-      shipEl.textContent = summary.isFreeDelivery
-        ? (lang === "ar" ? "مجاني" : "FREE")
-        : (lang === "ar" ? "توصيل قياسي" : "Standard delivery");
-      shipEl.className = summary.isFreeDelivery ? "free-badge" : "";
+      shipEl.textContent = summary.items.length
+        ? summary.formattedShipping
+        : fmt(25, lang);
+      shipEl.className = summary.items.length && summary.isFreeDelivery ? "free-badge" : "";
     }
 
-    document.getElementById("checkoutSubtotal").textContent = summary.formattedTotal;
+    document.getElementById("checkoutSubtotal").textContent = summary.formattedSubtotal;
     document.getElementById("checkoutTotal").textContent = summary.formattedTotal;
 
     if (lastOrder) {
@@ -340,6 +349,8 @@
         items: summary.items,
         totalPacks: summary.totalPacks,
         subtotal: summary.subtotal,
+        shippingCost: summary.shippingCost,
+        grandTotal: summary.grandTotal,
         isFreeDelivery: summary.isFreeDelivery,
         customer: {
           name: document.getElementById("ckName").value.trim(),

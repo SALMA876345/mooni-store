@@ -188,8 +188,8 @@ const MOONI_I18N = {
       materialsBody: "Ultra-soft, breathable, hypoallergenic non-woven fabric with a high-absorbency core — gentle on sensitive skin. Manufactured by Foshan Yurun Sanitary Article Co., Ltd. (ISO 9001:2015, ISO 14001, CE EN ISO 12625-8, FDA U.S. facility registration, SGS, MSDS).",
       howToBody: "1. Wear like regular underwear — the elastic waistband gives a snug, secure fit. 2. Adjust for comfort; change every 4 to 6 hours to stay fresh and dry. 3. Tear the sides to remove and dispose — no washing required.",
       careBody: "Store in a cool, dry place away from direct sunlight. Single-use disposable — do not flush; wrap and dispose of in a waste bin.",
-      deliveryBody: "AED 34.99 per pack. Enjoy FREE delivery when you order 3 or more packs (AED 104.97 for 3 packs — mix & match M–L and L–XL).",
-      returnsBody: "[Returns information will be added later. See our ",
+      deliveryBody: "AED 25.00 flat delivery across all UAE emirates for 1–2 packs. Enjoy FREE UAE delivery when you order 3 or more packs (AED 104.97 for 3 packs — mix & match M–L and L–XL).",
+      returnsBody: "For personal hygiene and health safety, all MOONI sales are final with no returns or exchanges. See our ",
       returnsLink: "Return & Refund Policy",
       relatedHeading: "You may also like",
       backToShop: "Back to Shop"
@@ -205,9 +205,9 @@ const MOONI_I18N = {
       subtotal: "Subtotal",
       delivery: "Delivery",
       freeDelivery: "FREE",
-      standardDelivery: "Standard delivery",
+      standardDelivery: "AED 25.00 (All UAE)",
       total: "Total",
-      shippingNote: "Free delivery on 3 or more packs (mix & match M–L and L–XL).",
+      shippingNote: "AED 25 delivery across all UAE · FREE delivery on 3 or more packs (mix & match M–L and L–XL).",
       checkout: "Checkout",
       continueShopping: "Continue Shopping",
       size: "Size"
@@ -235,9 +235,10 @@ const MOONI_I18N = {
       promoPlaceholder: "Promo code",
       applyPromo: "Apply",
       subtotal: "Subtotal",
-      shipping: "Shipping",
-      shippingTbd: "Calculated later",
+      shipping: "UAE Delivery",
+      shippingTbd: "AED 25.00",
       total: "Total",
+      noReturnNote: "For hygiene safety, all MOONI sales are final (no returns). Promo codes can be applied on Stripe Checkout.",
       placeOrder: "Proceed to Online Payment",
       placeOrderNote: "Secure hosted online payment link — Cash on Delivery is disabled.",
       successTitle: "Order summary ready for online payment",
@@ -304,7 +305,7 @@ const MOONI_I18N = {
       emailLabel: "Customer Service Email",
       emailValue: "mooni.hygine@gmail.com",
       whatsappLabel: "WhatsApp",
-      whatsappValue: "+971 [X] — placeholder",
+      whatsappValue: "+971 54 476 2353",
       instagramLabel: "Instagram",
       instagramValue: "@mooni.ae",
       businessLabel: "Business Information",
@@ -320,17 +321,17 @@ const MOONI_I18N = {
 
     /* ---------- Policies ---------- */
     policy: {
-      updated: "Placeholder — last updated [date]. Final legally reviewed content will be added before launch.",
+      updated: "Mooni FZC LLC (Sharjah Publishing City Free Zone, License No. 4426747.01) · Last updated December 2026",
       privacyTitle: "Privacy Policy",
-      privacyBody: "[Placeholder — MOONI's Privacy Policy will describe what customer data is collected, how it is used, and how it is protected. Final legally reviewed content will be added before launch.]",
+      privacyBody: "Mooni FZC LLC collects only the contact and delivery information you provide at checkout (name, email, UAE phone number, and delivery address) to process, invoice, and ship your order across the UAE. All online payments are processed securely by Stripe — MOONI never sees or stores your card number. For privacy inquiries, contact mooni.hygine@gmail.com or WhatsApp +971 54 476 2353.",
       termsTitle: "Terms & Conditions",
-      termsBody: "[Placeholder — MOONI's Terms & Conditions will describe the rules for using this website and purchasing MOONI products. Final legally reviewed content will be added before launch.]",
+      termsBody: "All orders placed on MOONI are operated by Mooni FZC LLC (Sharjah Publishing City Free Zone, UAE, License No. 4426747.01). Prices are listed in UAE Dirhams (AED). Payment is accepted via secure online payment only (Cash on Delivery is not available). By placing an order, you confirm that all personal hygiene product sales are final (no returns).",
       shippingTitle: "Shipping Policy",
-      shippingBody: "[Placeholder — MOONI's Shipping Policy will describe delivery timelines, coverage areas, and shipping rates. Final content will be added once shipping partners are confirmed.]",
+      shippingBody: "MOONI delivers across all 7 Emirates of the United Arab Emirates. Delivery fee is a flat AED 25.00 across all the UAE for orders of 1–2 packs, and FREE across the UAE on orders of 3 or more packs (mix & match M–L and L–XL). For delivery updates, message us on WhatsApp at +971 54 476 2353 or email mooni.hygine@gmail.com.",
       returnsTitle: "Return & Refund Policy",
-      returnsBody: "[Placeholder — MOONI's Return & Refund Policy will describe eligibility, timelines, and the return process. Final legally reviewed content will be added before launch.]",
+      returnsBody: "No Returns — All Sales Final. Because MOONI disposable period panties are intimate personal hygiene products, we cannot accept returns, refunds, or exchanges once an order is placed or delivered. Please review your size carefully using our weight-based Size Guide (M–L: under 60 kg; L–XL: 55–80 kg) before completing payment. If you receive a damaged or incorrect item, contact us within 24 hours of delivery at mooni.hygine@gmail.com or WhatsApp +971 54 476 2353 with your invoice number and photo.",
       cookieTitle: "Cookie Policy",
-      cookieBody: "[Placeholder — MOONI's Cookie Policy will describe what cookies are used on this website and why. Final content will be added before launch.]"
+      cookieBody: "MOONI uses essential browser storage (localStorage) solely to remember your shopping bag items, selected language (English or Arabic), and latest order reference. We do not sell personal data or run third-party advertising trackers."
     }
   },
 
@@ -513,8 +514,8 @@ const MOONI_I18N = {
       materialsBody: "قماش غير منسوج فائق النعومة وقابل للتنفس ومقاوم للحساسية مع قلب عالي الامتصاص — لطيف على البشرة الحساسة. تصنيع Foshan Yurun Sanitary Article Co., Ltd. (ISO 9001:2015، ISO 14001، CE EN ISO 12625-8، FDA، SGS، MSDS).",
       howToBody: "1. ارتديها كالملابس الداخلية العادية لثبات محكم وآمن. 2. استمتعي بالراحة وغيّريها كل 4 إلى 6 ساعات للبقاء جافة ومنتعشة. 3. مزّقي الجانبين للتخلص منها بسهولة دون غسيل.",
       careBody: "تُحفظ في مكان بارد وجاف بعيدًا عن أشعة الشمس المباشرة. للاستخدام الواحد فقط — لا تُرمى في المرحاض؛ تُلف وتُرمى في سلة المهملات.",
-      deliveryBody: "34.99 درهم للعبوة. احصلي على توصيل مجاني عند طلب 3 عبوات أو أكثر (104.97 درهم لـ 3 عبوات — يمكنكِ المزج بين M–L و L–XL).",
-      returnsBody: "[سيتم إضافة معلومات الإرجاع لاحقًا. راجعي ",
+      deliveryBody: "رسوم التوصيل 25 درهم لجميع إمارات الدولة عند طلب 1–2 عبوة، وتوصيل مجاني لجميع الإمارات عند طلب 3 عبوات أو أكثر (104.97 درهم لـ 3 عبوات — يمكنكِ المزج بين M–L و L–XL).",
+      returnsBody: "حرصًا على الصحة والنظافة الشخصية، جميع مبيعات موني نهائية ولا يُقبل الإرجاع أو الاستبدال. راجعي ",
       returnsLink: "سياسة الإرجاع والاسترداد",
       relatedHeading: "قد يعجبك أيضًا",
       backToShop: "العودة إلى المتجر"
@@ -529,9 +530,9 @@ const MOONI_I18N = {
       subtotal: "المجموع الفرعي",
       delivery: "التوصيل",
       freeDelivery: "مجاني",
-      standardDelivery: "توصيل قياسي",
+      standardDelivery: "25.00 درهم (جميع الإمارات)",
       total: "الإجمالي",
-      shippingNote: "توصيل مجاني عند طلب 3 عبوات أو أكثر (يمكنك المزج بين M–L و L–XL).",
+      shippingNote: "رسوم التوصيل 25 درهم لجميع الإمارات · توصيل مجاني عند طلب 3 عبوات أو أكثر (يمكنك المزج بين M–L و L–XL).",
       checkout: "الدفع",
       continueShopping: "متابعة التسوق",
       size: "المقاس"
@@ -558,9 +559,10 @@ const MOONI_I18N = {
       promoPlaceholder: "كود الخصم",
       applyPromo: "تطبيق",
       subtotal: "المجموع الفرعي",
-      shipping: "الشحن",
-      shippingTbd: "يُحتسب لاحقًا",
+      shipping: "التوصيل داخل الإمارات",
+      shippingTbd: "25.00 درهم",
       total: "الإجمالي",
+      noReturnNote: "حرصًا على النظافة الشخصية، لا يوجد إرجاع (جميع المبيعات نهائية). يمكنكِ تطبيق أكواد الخصم في صفحة الدفع Stripe.",
       placeOrder: "المتابعة للدفع الإلكتروني",
       placeOrderNote: "رابط دفع إلكتروني آمن — تم إلغاء الدفع عند الاستلام.",
       successTitle: "ملخص طلبك جاهز للدفع الإلكتروني",
@@ -624,7 +626,7 @@ const MOONI_I18N = {
       emailLabel: "البريد الإلكتروني لخدمة العملاء",
       emailValue: "mooni.hygine@gmail.com",
       whatsappLabel: "واتساب",
-      whatsappValue: "+971 [X] — عنصر نائب",
+      whatsappValue: "+971 54 476 2353",
       instagramLabel: "إنستغرام",
       instagramValue: "@mooni.ae",
       businessLabel: "معلومات الشركة",
@@ -638,17 +640,17 @@ const MOONI_I18N = {
     },
 
     policy: {
-      updated: "عنصر نائب — آخر تحديث [التاريخ]. سيتم إضافة المحتوى النهائي المعتمد قانونيًا قبل الإطلاق.",
+      updated: "موني ش م ح ذ م م (مدينة الشارقة للنشر - المنطقة الحرة، رقم الرخصة 4426747.01) · آخر تحديث ديسمبر 2026",
       privacyTitle: "سياسة الخصوصية",
-      privacyBody: "[عنصر نائب — ستصف سياسة الخصوصية الخاصة بموني البيانات التي يتم جمعها من العملاء، وكيفية استخدامها وحمايتها. سيتم إضافة المحتوى النهائي المعتمد قانونيًا قبل الإطلاق.]",
+      privacyBody: "تجمع شركة موني ش م ح ذ م م فقط معلومات التواصل والتوصيل التي تقدمينها عند إتمام الطلب (الاسم، البريد الإلكتروني، رقم الهاتف الإماراتي، وعنوان التوصيل) لتجهيز طلبك وإصدار الفاتورة وتوصيله داخل الإمارات. تتم معالجة جميع المدفوعات الإلكترونية بأمان عبر Stripe ولا تقوم موني برؤية أو حفظ بيانات بطاقتك. لأي استفسار، تواصلي عبر mooni.hygine@gmail.com أو واتساب +971 54 476 2353.",
       termsTitle: "الشروط والأحكام",
-      termsBody: "[عنصر نائب — ستصف الشروط والأحكام قواعد استخدام هذا الموقع وشراء منتجات موني. سيتم إضافة المحتوى النهائي المعتمد قانونيًا قبل الإطلاق.]",
+      termsBody: "تُدار جميع الطلبات في متجر موني بواسطة شركة موني ش م ح ذ م م (مدينة الشارقة للنشر - المنطقة الحرة، الإمارات، رقم الرخصة 4426747.01). الأسعار بالدرهم الإماراتي (AED). الدفع إلكتروني فقط (لا يتوفر الدفع عند الاستلام). بإتمام الطلب، توافقين على أن جميع مبيعات منتجات العناية الشخصية نهائية ولا تُقبل المرتجعات.",
       shippingTitle: "سياسة الشحن",
-      shippingBody: "[عنصر نائب — ستصف سياسة الشحن مدة التوصيل ونطاق التغطية وأسعار الشحن. سيتم إضافة المحتوى النهائي بعد تأكيد شركاء الشحن.]",
+      shippingBody: "توصّل موني إلى جميع إمارات الدولة السبع. رسوم التوصيل ثابتة بقيمة 25 درهمًا لجميع أنحاء الإمارات للطلبات من 1 إلى 2 عبوة، وتوصيل مجاني لجميع الإمارات عند طلب 3 عبوات أو أكثر (مع إمكانية المزج بين مقاسي M–L و L–XL). لمتابعة طلبك، تواصلي معنا عبر واتساب +971 54 476 2353 أو البريد mooni.hygine@gmail.com.",
       returnsTitle: "سياسة الإرجاع والاسترداد",
-      returnsBody: "[عنصر نائب — ستصف سياسة الإرجاع والاسترداد شروط الأهلية والمدة وإجراءات الإرجاع. سيتم إضافة المحتوى النهائي المعتمد قانونيًا قبل الإطلاق.]",
+      returnsBody: "لا يوجد إرجاع — جميع المبيعات نهائية. نظرًا لأن فوط موني للاستخدام الواحد هي منتجات عناية ونظافة شخصية، لا يمكننا قبول الإرجاع أو الاستبدال أو الاسترداد بعد إتمام الطلب أو التوصيل. يرجى التأكد من اختيار المقاس المناسب عبر دليل المقاسات (M–L: تحت 60 كجم؛ L–XL: من 55 إلى 80 كجم) قبل الدفع. في حال وصول منتج تالف أو غير مطابق للطلب، يرجى التواصل خلال 24 ساعة من الاستلام عبر mooni.hygine@gmail.com أو واتساب +971 54 476 2353 مع رقم الفاتورة وصورة للمنتج.",
       cookieTitle: "سياسة ملفات تعريف الارتباط",
-      cookieBody: "[عنصر نائب — ستصف سياسة ملفات تعريف الارتباط أنواع الملفات المستخدمة في هذا الموقع وأسبابها. سيتم إضافة المحتوى النهائي قبل الإطلاق.]"
+      cookieBody: "يستخدم موقع موني التخزين الأساسي في المتصفح (localStorage) فقط لحفظ منتجات سلة التسوق واللغة المختارة (العربية أو الإنجليزية) وآخر رقم طلب. نحن لا نبيع بياناتك الشخصية ولا نستخدم أدوات تتبع إعلانية."
     }
   }
 };

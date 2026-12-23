@@ -1,33 +1,35 @@
 /* =========================================================
-   MOONI — Online Payment Link Configuration
+   MOONI — Online Payment Link Configuration (Stripe Connected)
    Cash on Delivery is disabled. Online payment only.
    =========================================================
-   HOW TO ACTIVATE LIVE PAYMENTS (takes ~1 minute):
-   1. Create a free payment link on Ziina (https://ziina.com)
-      or Stripe Payment Links (https://dashboard.stripe.com/payment-links).
-   2. Paste your live URL into `paymentLinkUrl` below, e.g.:
-        paymentLinkUrl: "https://pay.ziina.com/mooni",
-      or:
-        paymentLinkUrl: "https://buy.stripe.com/your_link_here",
-   3. Save and push to GitHub — checkout will redirect customers
-      straight to your secure payment link automatically.
+   CURRENT MODE: Stripe Sandbox / Test Mode (safe for testing!)
+   - Standard (1-20 packs, AED 34.99/pack):
+       https://buy.stripe.com/test_00wdR876d3UJ7Q3dUS3Je00
+   - 3+ Packs Free Delivery Bundle (starts at AED 104.97):
+       https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01
+
+   WHEN READY FOR REAL CUSTOMER PAYMENTS:
+   Switch to Live Mode in Stripe Dashboard, activate your UAE
+   business/bank payout details, create live Payment Links,
+   replace the two URLs below, and push to GitHub.
    ========================================================= */
 
 window.MOONI_PAYMENT = {
-  // Primary hosted payment link URL (Ziina, Stripe Payment Link, Telr, or PayTabs)
-  paymentLinkUrl: "",
+  // Primary Stripe Payment Link (1-20 packs, AED 34.99 / pack)
+  paymentLinkUrl: "https://buy.stripe.com/test_00wdR876d3UJ7Q3dUS3Je00",
 
-  // Optional pack-quantity-specific payment links (e.g. fixed-price Stripe links for 1, 2, 3 packs)
-  // Falls back to `paymentLinkUrl` when no exact pack-count match is set.
+  // 3+ Packs Free Delivery Bundle Payment Link (pre-filled qty = 3, AED 104.97)
+  freeDeliveryBundleUrl: "https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01",
+
+  // Optional exact pack-quantity overrides
   bundleLinks: {
-    // 1: "https://buy.stripe.com/...",
-    // 3: "https://buy.stripe.com/..."
+    3: "https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01"
   },
 
-  // Append order metadata query params when supported (Stripe client_reference_id & prefilled_email)
+  // Appends Stripe client_reference_id (MOONI order ref) & prefilled_email
   appendOrderRef: true,
 
-  // Store contact fallback shown on order confirmation
+  // Store contact info
   instagramHandle: "@mooni.ae",
   instagramUrl: "https://www.instagram.com/mooni.ae",
 
@@ -35,6 +37,9 @@ window.MOONI_PAYMENT = {
     var base = "";
     if (order && order.totalPacks && this.bundleLinks && this.bundleLinks[order.totalPacks]) {
       base = String(this.bundleLinks[order.totalPacks]).trim();
+    }
+    if (!base && order && order.totalPacks >= 3 && this.freeDeliveryBundleUrl) {
+      base = String(this.freeDeliveryBundleUrl).trim();
     }
     if (!base && this.paymentLinkUrl) {
       base = String(this.paymentLinkUrl).trim();

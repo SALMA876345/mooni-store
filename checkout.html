@@ -358,14 +358,48 @@
     });
   }
 
+  function checkPaidReturn() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("paid") !== "1") return;
+    var box = document.getElementById("checkoutConfirmation");
+    if (!box) return;
+    var lang = currentLang();
+    var isAr = lang === "ar";
+    var saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem("mooni_last_order") || "null");
+    } catch (e) {}
+    if (window.MOONI_clearCart) window.MOONI_clearCart();
+    var refLine = saved && saved.ref
+      ? "<p class=\"order-ref-line\">" + (isAr ? "رقم الطلب:" : "Order Ref:") + " <code>" + saved.ref + "</code></p>"
+      : "";
+    box.innerHTML =
+      "<strong>" + (isAr ? "تم استلام الدفع بنجاح — شكرًا لطلبك من موني!" : "Payment confirmed — thank you for your MOONI order!") + "</strong>" +
+      refLine +
+      "<p style=\"margin-top:0.45rem; font-size:0.88rem;\">" +
+      (isAr
+        ? "تم تأكيد الدفع الإلكتروني وسيتم تجهيز طلبك للتوصيل في الإمارات. سيصلك إيصال الدفع عبر البريد الإلكتروني."
+        : "Your online payment has been received and your MOONI order is being prepared for UAE delivery. A receipt has been sent to your email.") +
+      "</p>" +
+      "<div class=\"order-confirm-actions\">" +
+      "  <a class=\"btn btn-primary btn-sm\" href=\"shop.html\">" + (isAr ? "متابعة التسوق" : "Continue Shopping") + "</a>" +
+      "</div>";
+    box.hidden = false;
+  }
+
   document.addEventListener("mooni:cartchange", render);
-  document.addEventListener("mooni:langchange", render);
+  document.addEventListener("mooni:langchange", function () {
+    render();
+    checkPaidReturn();
+  });
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
+      checkPaidReturn();
       render();
       initCheckoutSubmit();
     });
   } else {
+    checkPaidReturn();
     render();
     initCheckoutSubmit();
   }

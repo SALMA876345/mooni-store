@@ -1,33 +1,26 @@
-# MOONI | موني — Payment Link Setup Guide
+# MOONI | موني — Stripe Payment Links Setup
 
-**Cash on Delivery has been completely removed.** Checkout now accepts **Online Payment Only** and is pre-wired to a single configuration file: `js/payment-config.js`.
+**Cash on Delivery is completely removed.** MOONI checkout is now live with your connected **Stripe Payment Links** (`js/payment-config.js`).
 
 ---
 
-## Option A (Fastest in the UAE): Ziina Payment Link (~2 minutes)
-1. Download the **Ziina** app (iOS / Android) or sign up at https://ziina.com with your Emirates ID / UAE bank account.
-2. Create a **Payment Link** for your store (supports Visa, Mastercard, and Apple Pay in AED).
-3. Copy your link (e.g., `https://pay.ziina.com/mooni`).
-4. Open `js/payment-config.js` and paste it into `paymentLinkUrl`:
-   ```js
-   paymentLinkUrl: "https://pay.ziina.com/mooni",
+## Active Stripe Payment Links (Sandbox / Test Mode)
+- **Product:** `MOONI Disposable Period Panty (7 Pants)` (`prod_VrY7OneqEwSScx`)
+- **Price:** `AED 34.99` per pack (`price_1Upp1UBlpvbBGMU81QpbMTWg`, flat — no VAT yet)
+- **Standard Adjustable Link (1–20 packs):** https://buy.stripe.com/test_00wdR876d3UJ7Q3dUS3Je00
+- **3+ Packs Free Delivery Bundle Link (starts at AED 104.97):** https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01
+- **Post-Payment Redirect:** `https://salma876345.github.io/mooni-store/checkout.html?paid=1`
+- **Features Enabled:** UAE shipping address (`AE`), phone number collection, promo codes, and Size selector (`M–L`, `L–XL`, `Mix M–L & L–XL`).
+
+---
+
+## Switching to Live Mode (Real UAE Payouts)
+1. In your Stripe Dashboard, click **Switch to live account** and complete business & UAE bank payout verification.
+2. Create the live product (**AED 34.99 / pack**) and Payment Link(s) (`https://buy.stripe.com/...` without `test_`).
+3. Replace the URLs in `js/payment-config.js` and push to GitHub:
+   ```powershell
+   git add js/payment-config.js
+   git commit -m "chore: switch MOONI Stripe Payment Links to live mode"
+   git push origin main
    ```
-
-## Option B: Stripe Payment Links (UAE Supported)
-1. Create a free Stripe account at https://dashboard.stripe.com (UAE supported).
-2. Go to **Payment Links → New**, add **MOONI (AED 34.99 / pack)** or bundle options, and create your link (`https://buy.stripe.com/...`).
-3. Paste the URL into `js/payment-config.js`:
-   - Single link: set `paymentLinkUrl: "https://buy.stripe.com/..."`
-   - Optional pack-count links (e.g. 1 pack, 3 packs): set `bundleLinks: { 1: "...", 3: "..." }`.
-   - MOONI automatically appends `client_reference_id` (order number) and `prefilled_email` to Stripe Payment Links!
-
----
-
-## Push Your Payment Link Live
-After pasting your URL in `js/payment-config.js`:
-```powershell
-git add js/payment-config.js
-git commit -m "chore: activate live MOONI online payment link"
-git push origin main
-```
-GitHub Pages automatically updates your public website within ~1 minute.
+GitHub Pages automatically updates **https://salma876345.github.io/mooni-store/** within ~1 minute.

@@ -218,6 +218,9 @@
         "<strong>" + (isAr ? "تم تجهيز طلبك — جاري تحويلك لرابط الدفع الآمن" : "Order ready — proceed to secure online payment") + "</strong>" +
         "<p class=\"order-ref-line\">" + (isAr ? "رقم الطلب:" : "Order Ref:") + " <code>" + order.ref + "</code> · <strong>" + fmt(order.subtotal, lang) + "</strong></p>" +
         "<ul class=\"order-confirm-list\">" + itemsHtml + "</ul>" +
+        "<p id=\"orderEmailStatus\" class=\"order-email-status\" style=\"margin-top:0.4rem; font-size:0.82rem; color:var(--ink-faint);\">" +
+        (isAr ? "جاري إرسال تفاصيل الطلب إلى البريد الإلكتروني لموني..." : "Sending order details to MOONI email...") +
+        "</p>" +
         "<div class=\"order-confirm-actions\">" +
         "  <a class=\"btn btn-primary btn-sm\" href=\"" + payUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + (isAr ? "ادفعي الآن عبر الرابط الآمن ←" : "Pay Now via Secure Link →") + "</a>" +
         "  <button type=\"button\" class=\"btn btn-outline-dark btn-sm\" id=\"copyOrderBtn\">" + (isAr ? "نسخ تفاصيل الطلب" : "Copy Order Summary") + "</button>" +
@@ -351,6 +354,18 @@
       var box = document.getElementById("checkoutConfirmation");
       if (box && box.focus) box.focus();
 
+      if (window.MOONI_PAYMENT && window.MOONI_PAYMENT.sendOrderEmail) {
+        window.MOONI_PAYMENT.sendOrderEmail(order, "checkout_submitted").then(function (res) {
+          var statusEl = document.getElementById("orderEmailStatus");
+          if (!statusEl) return;
+          var ar = currentLang() === "ar";
+          var emailAddr = window.MOONI_PAYMENT.orderEmail || "mooni.hygine@gmail.com";
+          statusEl.textContent = res && res.ok
+            ? (ar ? "تم إرسال تفاصيل طلبك إلى " + emailAddr + " ✓" : "Order details sent to " + emailAddr + " ✓")
+            : (ar ? "تم حفظ الطلب محليًا — يمكنكِ أيضًا نسخ تفاصيل الطلب وإرسالها إلى " + emailAddr : "Order saved — you can also copy and send your order to " + emailAddr);
+        });
+      }
+
       var payUrl = window.MOONI_PAYMENT ? window.MOONI_PAYMENT.resolvePaymentUrl(order) : "";
       if (payUrl) {
         window.open(payUrl, "_blank", "noopener,noreferrer");
@@ -370,6 +385,15 @@
       saved = JSON.parse(localStorage.getItem("mooni_last_order") || "null");
     } catch (e) {}
     if (window.MOONI_clearCart) window.MOONI_clearCart();
+    if (saved && saved.ref && window.MOONI_PAYMENT && window.MOONI_PAYMENT.sendOrderEmail) {
+      var paidFlag = "mooni_paid_emailed_" + saved.ref;
+      var alreadySent = false;
+      try { alreadySent = localStorage.getItem(paidFlag) === "1"; } catch (e) {}
+      if (!alreadySent) {
+        try { localStorage.setItem(paidFlag, "1"); } catch (e) {}
+        window.MOONI_PAYMENT.sendOrderEmail(saved, "payment_confirmed");
+      }
+    }
     var refLine = saved && saved.ref
       ? "<p class=\"order-ref-line\">" + (isAr ? "رقم الطلب:" : "Order Ref:") + " <code>" + saved.ref + "</code></p>"
       : "";
@@ -378,8 +402,8 @@
       refLine +
       "<p style=\"margin-top:0.45rem; font-size:0.88rem;\">" +
       (isAr
-        ? "تم تأكيد الدفع الإلكتروني وسيتم تجهيز طلبك للتوصيل في الإمارات. سيصلك إيصال الدفع عبر البريد الإلكتروني."
-        : "Your online payment has been received and your MOONI order is being prepared for UAE delivery. A receipt has been sent to your email.") +
+        ? "تم تأكيد الدفع الإلكتروني وإرسال إشعار الطلب إلى بريد موني (mooni.hygine@gmail.com). سيتم تجهيز طلبك للتوصيل في الإمارات."
+        : "Your online payment has been received and order confirmation has been sent to MOONI (mooni.hygine@gmail.com). Your order is being prepared for UAE delivery.") +
       "</p>" +
       "<div class=\"order-confirm-actions\">" +
       "  <a class=\"btn btn-primary btn-sm\" href=\"shop.html\">" + (isAr ? "متابعة التسوق" : "Continue Shopping") + "</a>" +

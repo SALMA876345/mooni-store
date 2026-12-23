@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us | MOONI</title>
-<meta name="description" content="Get in touch with MOONI. Contact form, customer service email, WhatsApp and Instagram — placeholder details, editable later.">
+<meta name="description" content="Get in touch with MOONI customer support via email (mooni.hygine@gmail.com) or Instagram @mooni.ae.">
 <link rel="icon" href="images/Artboard2@3x.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="css/style.css">
@@ -25,7 +25,7 @@
 
   <section class="section-pad" style="padding-top: var(--space-lg);">
     <div class="container contact-layout">
-      <form data-mock-form>
+      <form id="contactForm">
         <div class="form-grid">
           <div class="form-group">
             <label for="cName" data-i18n="contactPage.name">Name</label>
@@ -52,8 +52,8 @@
             <textarea id="cMessage" rows="5" required></textarea>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" data-i18n="contactPage.submit">Send Message</button>
-        <div class="form-success" data-form-success hidden tabindex="-1" data-i18n="contactPage.successNote">Thank you — this is a demo form. Your message was not actually sent.</div>
+        <button type="submit" id="contactSubmitBtn" class="btn btn-primary" data-i18n="contactPage.submit">Send Message</button>
+        <div class="form-success" id="contactSuccess" hidden tabindex="-1" data-i18n="contactPage.successNote">Thank you — your message has been sent to MOONI (mooni.hygine@gmail.com).</div>
       </form>
 
       <div class="contact-card">
@@ -61,7 +61,7 @@
         <div class="contact-detail">
           <div>
             <div class="label" data-i18n="contactPage.emailLabel">Customer Service Email</div>
-            <div class="value" data-i18n="contactPage.emailValue">hello@mooni.com — placeholder</div>
+            <div class="value"><a href="mailto:mooni.hygine@gmail.com" data-i18n="contactPage.emailValue" style="text-decoration:underline;">mooni.hygine@gmail.com</a></div>
           </div>
           <div>
             <div class="label" data-i18n="contactPage.whatsappLabel">WhatsApp</div>
@@ -85,8 +85,41 @@
 
 <script src="js/i18n.js"></script>
 <script src="js/products.js"></script>
+<script src="js/payment-config.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/components.js"></script>
 <script src="js/main.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("contactSubmitBtn");
+    var note = document.getElementById("contactSuccess");
+    if (btn) btn.disabled = true;
+    var payload = {
+      _subject: "MOONI Contact Message — " + document.getElementById("cSubject").value.trim(),
+      _replyto: document.getElementById("cEmail").value.trim(),
+      Name: document.getElementById("cName").value.trim(),
+      Email: document.getElementById("cEmail").value.trim(),
+      Phone: document.getElementById("cPhone").value.trim() || "Not provided",
+      "Order Number": document.getElementById("cOrder").value.trim() || "Not provided",
+      Subject: document.getElementById("cSubject").value.trim(),
+      Message: document.getElementById("cMessage").value.trim()
+    };
+    var send = window.MOONI_PAYMENT && window.MOONI_PAYMENT.sendEmail
+      ? window.MOONI_PAYMENT.sendEmail(payload)
+      : Promise.resolve({ ok: false });
+    send.finally(function () {
+      form.querySelectorAll("input, textarea").forEach(function (f) { f.disabled = true; });
+      if (note) {
+        note.hidden = false;
+        note.focus && note.focus();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,20 +1,24 @@
 /* =========================================================
-   MOONI — Online Payment Link Configuration (Stripe Connected)
+   MOONI — Online Payment Link & Order Email Configuration
    Cash on Delivery is disabled. Online payment only.
    =========================================================
-   CURRENT MODE: Stripe Sandbox / Test Mode (safe for testing!)
+   ACTIVE ORDER EMAIL: mooni.hygine@gmail.com
+   (First submission sends a 1-click FormSubmit activation email
+    to mooni.hygine@gmail.com; click Activate once and all future
+    orders & contact messages arrive automatically.)
+
+   ACTIVE STRIPE MODE: Sandbox / Test Mode (safe for testing!)
    - Standard (1-20 packs, AED 34.99/pack):
        https://buy.stripe.com/test_00wdR876d3UJ7Q3dUS3Je00
    - 3+ Packs Free Delivery Bundle (starts at AED 104.97):
        https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01
-
-   WHEN READY FOR REAL CUSTOMER PAYMENTS:
-   Switch to Live Mode in Stripe Dashboard, activate your UAE
-   business/bank payout details, create live Payment Links,
-   replace the two URLs below, and push to GitHub.
    ========================================================= */
 
 window.MOONI_PAYMENT = {
+  // MOONI inbox receiving all checkout orders, payment confirmations & contact messages
+  orderEmail: "mooni.hygine@gmail.com",
+  emailEndpoint: "https://formsubmit.co/ajax/mooni.hygine@gmail.com",
+
   // Primary Stripe Payment Link (1-20 packs, AED 34.99 / pack)
   paymentLinkUrl: "https://buy.stripe.com/test_00wdR876d3UJ7Q3dUS3Je00",
 
@@ -64,5 +68,76 @@ window.MOONI_PAYMENT = {
     } catch (e) {
       return base;
     }
+  },
+
+  sendEmail: function (payload) {
+    if (!this.emailEndpoint) {
+      return Promise.resolve({ ok: false, skipped: true });
+    }
+    var body = Object.assign(
+      {
+        _template: "table",
+        _captcha: "false"
+      },
+      payload || {}
+    );
+    return fetch(this.emailEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(body),
+      keepalive: true
+    })
+      .then(function (resp) {
+        return resp
+          .json()
+          .catch(function () { return {}; })
+          .then(function (data) {
+            return { ok: resp.ok, status: resp.status, data: data };
+          });
+      })
+      .catch(function (err) {
+        return { ok: false, error: String(err) };
+      });
+  },
+
+  sendOrderEmail: function (order, stage) {
+    if (!order) return Promise.resolve({ ok: false, skipped: true });
+    var isPaid = stage === "payment_confirmed";
+    var itemsSummary = (order.items || [])
+      .map(function (it) {
+        var nm = it.name && it.name.en ? it.name.en : it.id;
+        return nm + " x" + it.qty + " (AED " + Number(it.lineTotal || 0).toFixed(2) + ")";
+      })
+      .join(" | ");
+    var totalStr = "AED " + Number(order.subtotal || 0).toFixed(2);
+    var customer = order.customer || {};
+    var subject = isPaid
+      ? "MOONI PAID Order Confirmed — " + order.ref + " (" + totalStr + ")"
+      : "MOONI New Order — " + order.ref + " (" + totalStr + ")";
+
+    return this.sendEmail({
+      _subject: subject,
+      _replyto: customer.email || "",
+      "Order Reference": order.ref || "",
+      "Order Status": isPaid
+        ? "Payment Confirmed (Returned from Stripe Checkout)"
+        : "Checkout Submitted — Redirected to Online Payment Link",
+      "Items Ordered": itemsSummary,
+      "Total Packs": String(order.totalPacks || 0),
+      "Total Amount": totalStr,
+      "Delivery Tier": order.isFreeDelivery ? "FREE UAE Delivery (3+ packs)" : "Standard UAE Delivery",
+      "Payment Method": "Online Payment Only (Stripe Payment Link)",
+      "Customer Name": customer.name || "",
+      "Customer Email": customer.email || "",
+      "Customer Phone": customer.phone || "",
+      "Emirate / City": customer.emirate || "",
+      "Delivery Address": customer.address || "",
+      "Country": customer.country || "United Arab Emirates",
+      "Delivery Instructions": customer.instructions || "None",
+      "Submitted At": order.createdAt || new Date().toISOString()
+    });
   }
 };

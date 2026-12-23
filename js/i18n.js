@@ -308,7 +308,7 @@ const MOONI_I18N = {
       instagramLabel: "Instagram",
       instagramValue: "@mooni.ae",
       businessLabel: "Business Information",
-      businessValue: "MOONI — company & trade license details placeholder"
+      businessValue: "Mooni FZC LLC — Sharjah Publishing City Free Zone, Sharjah, UAE · License No. 4426747.01"
     },
 
     /* ---------- FAQ (full page) ---------- */
@@ -628,7 +628,7 @@ const MOONI_I18N = {
       instagramLabel: "إنستغرام",
       instagramValue: "@mooni.ae",
       businessLabel: "معلومات الشركة",
-      businessValue: "موني — تفاصيل الشركة والرخصة التجارية — عنصر نائب"
+      businessValue: "موني ش م ح ذ م م — مدينة الشارقة للنشر (المنطقة الحرة)، الشارقة، الإمارات · رقم الرخصة 4426747.01"
     },
 
     faqPage: {

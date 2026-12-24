@@ -25,7 +25,7 @@ const MOONI_I18N = {
     intro: {
       eyebrow: "Why MOONI?",
       heading: "Rooted in love for 'Mooni'. Because your comfort comes first.",
-      body: "Mooni is named after the moon — echoing the rhythm of the monthly period — and after Eman, a woman with Down syndrome whose nickname is Mooni. Her name is part of ours, and so is our care for every woman and special-needs user."
+      body: "Mooni is named after the moon — echoing the rhythm of the monthly period — and after Eman, a girl with Down syndrome whose nickname is Mooni. Her name is part of ours, and so is our care for every woman and special-needs user."
     },
     products: {
       eyebrow: "Shop MOONI",
@@ -95,11 +95,11 @@ const MOONI_I18N = {
     story: {
       eyebrow: "About Us · Why MOONI?",
       heading: "The Story Behind MOONI",
-      body: "Named after the moon — whose phases echo the rhythm of the monthly period — and after Eman, a woman with Down syndrome affectionately called Mooni. Her name is part of ours, and so is our commitment to comfort, freedom, and care for special-needs users.",
+      body: "Named after the moon — whose phases echo the rhythm of the monthly period — and after Eman, a girl with Down syndrome affectionately called Mooni. Her name is part of ours, and so is our commitment to comfort, freedom, and care for special-needs users.",
       moonT: "Named after the moon",
       moonB: "The phases of the moon echo the rhythm of the monthly period. The moon is our name and our symbol.",
       emanT: "Named after Eman",
-      emanB: "Mooni is also the nickname of Eman, a woman with Down syndrome. Her name is part of ours, and so is our care for special-needs users.",
+      emanB: "Mooni is also the nickname of Eman, a girl with Down syndrome. Her name is part of ours, and so is our care for special-needs users.",
       cta: "Read Our Story",
       imgLabel: "MOONI Disposable Period Panty"
     },
@@ -124,7 +124,7 @@ const MOONI_I18N = {
       q2: "Are MOONI panties safe for sensitive skin?", a2: "Absolutely! They are designed with ultra-soft, breathable, non-woven, and hypoallergenic materials to keep sensitive skin safe and comfortable.",
       q3: "How do I choose my MOONI size?", a3: "MOONI comes in two sizes: M–L for ladies under 60 kg (ideal for 55 kg and under), and L–XL for 55 kg to 80 kg (recommended for 60 kg+).",
       q4: "How do I wear and dispose of MOONI?", a4: "Put it on like regular underwear and adjust for a snug, comfortable fit. When finished, simply tear the sides to remove and dispose — no washing required.",
-      q5: "Is MOONI suitable for special-needs users?", a5: "Yes! Named after Eman (a woman with Down syndrome), MOONI is made for special-needs comfort: it stays stable with movement, fits securely, feels gentle on skin, and offers quick disposable care with no washing for caregivers.",
+      q5: "Is MOONI suitable for special-needs users?", a5: "Yes! Named after Eman (a girl with Down syndrome), MOONI is made for special-needs comfort: it stays stable with movement, fits securely, feels gentle on skin, and offers quick disposable care with no washing for caregivers.",
       q6: "How many pants are in each pack & what is the price?", a6: "Each MOONI pack contains 7 disposable period pants for AED 34.99. Order 3 or more packs (AED 104.97 for 3) and enjoy FREE delivery — you can mix and match M–L and L–XL.",
       q7: "What quality certifications does MOONI have?", a7: "MOONI is manufactured by Foshan Yurun Sanitary Article Co., Ltd. and holds ISO 9001:2015, ISO 14001, CE (EN ISO 12625-8), FDA U.S. facility registration, SGS, and MSDS certifications.",
       q8: "Can MOONI be used both day and night?", a8: "Yes! With 360° leak protection, an ultra-absorbent core, and breathable non-woven fabric, MOONI keeps you comfortable and worry-free both day and night.",
@@ -277,7 +277,7 @@ const MOONI_I18N = {
       eyebrow: "About Us · Why MOONI?",
       heading: "The Story Behind MOONI",
       intro: "Rooted in love for 'Mooni' & attuned to the cycles of the moon. Designed to bring you absolute comfort, freedom & peace of mind — because your comfort comes first.",
-      whyT: "Named after Eman ('Mooni')", whyB: "Mooni is the affectionate nickname of Eman, a woman with Down syndrome. Her name is part of ours, and so is our heartfelt care for special-needs users and their caregivers — creating period protection that stays stable with movement, feels gentle on sensitive skin, and makes care effortless.",
+      whyT: "Named after Eman ('Mooni')", whyB: "Mooni is the affectionate nickname of Eman, a girl with Down syndrome. Her name is part of ours, and so is our heartfelt care for special-needs users and their caregivers — creating period protection that stays stable with movement, feels gentle on sensitive skin, and makes care effortless.",
       missionT: "Our Mission", missionB: "To provide comfortable, secure, hypoallergenic 360° period protection that supports every woman — from heavy flow days and overnight rest to postpartum recovery and special-needs comfort.",
       valuesT: "Brand Values",
       value1: "Comfort", value2: "Confidence", value3: "Inclusive Care", value4: "Certified Quality", value5: "Skin-Friendly", value6: "Peace of Mind",
@@ -354,7 +354,7 @@ const MOONI_I18N = {
     intro: {
       eyebrow: "من نحن · لماذا موني؟",
       heading: "من إلهام بطلتنا «موني». لأن راحتكِ لا تتجزأ.",
-      body: "سُمّيت موني نسبةً إلى القمر الذي تتشابه أطواره مع إيقاع الدورة الشهرية، ونسبةً إلى إيمان، وهي سيدة لديها متلازمة داون تُنادى بلقب «موني». اسمها جزء من اسمنا، وكذلك عنايتنا بكل امرأة وبذوي الاحتياجات الخاصة."
+      body: "سُمّيت موني نسبةً إلى القمر الذي تتشابه أطواره مع إيقاع الدورة الشهرية، ونسبةً إلى إيمان، وهي فتاة لديها متلازمة داون تُنادى بلقب «موني». اسمها جزء من اسمنا، وكذلك عنايتنا بكل امرأة وبذوي الاحتياجات الخاصة."
     },
     products: {
       eyebrow: "تسوقي موني",
@@ -424,11 +424,11 @@ const MOONI_I18N = {
     story: {
       eyebrow: "من نحن · لماذا موني؟",
       heading: "القصة وراء موني",
-      body: "سُمّيت موني نسبةً إلى القمر الذي تتشابه أطواره مع إيقاع الدورة الشهرية، ونسبةً إلى إيمان، سيدة لديها متلازمة داون تُنادى بلقب «موني». اسمها جزء من اسمنا، وكذلك التزامنا بالراحة والحرية والعناية بذوي الاحتياجات الخاصة.",
+      body: "سُمّيت موني نسبةً إلى القمر الذي تتشابه أطواره مع إيقاع الدورة الشهرية، ونسبةً إلى إيمان، فتاة لديها متلازمة داون تُنادى بلقب «موني». اسمها جزء من اسمنا، وكذلك التزامنا بالراحة والحرية والعناية بذوي الاحتياجات الخاصة.",
       moonT: "سُمّيت نسبةً إلى القمر",
       moonB: "تتشابه أطوار القمر مع إيقاع الدورة الشهرية، فالقمر هو اسمنا ورمزنا.",
       emanT: "سُمّيت نسبةً إلى إيمان",
-      emanB: "موني هو أيضًا اللقب الذي تُنادى به إيمان، وهي سيدة لديها متلازمة داون. اسمها جزء من اسمنا، وكذلك عنايتنا بذوي الاحتياجات الخاصة.",
+      emanB: "موني هو أيضًا اللقب الذي تُنادى به إيمان، وهي فتاة لديها متلازمة داون. اسمها جزء من اسمنا، وكذلك عنايتنا بذوي الاحتياجات الخاصة.",
       cta: "اقرئي قصتنا",
       imgLabel: "سروال موني الصحي للاستخدام الواحد"
     },
@@ -453,7 +453,7 @@ const MOONI_I18N = {
       q2: "هل فوط موني آمنة للبشرة الحساسة؟", a2: "بالتأكيد! صُممت من مواد غير منسوجة فائقة النعومة تسمح بالتهوية، وهي آمنة ومقاومة للحساسية تمامًا لتضمن لكِ الراحة.",
       q3: "كيف أختار المقاس المناسب؟", a3: "تتوفر موني بمقاسين لتناسب احتياجاتكِ تمامًا: مقاس M–L للنساء تحت وزن 60 كجم (مثالي لـ 55 كجم فأقل)، ومقاس L–XL للوزن من 55 إلى 80 كجم (مناسب لوزن 60 كجم فأكثر).",
       q4: "كيف أرتدي فوط موني وأتخلص منها؟", a4: "ارتديها كالملابس الداخلية العادية واضبطيها لثبات مريح، وعند الانتهاء مزّقي الجانبين لإزالتها والتخلص منها بسهولة دون أي غسيل.",
-      q5: "هل موني مناسبة لذوي الاحتياجات الخاصة؟", a5: "نعم! سُمّيت موني نسبةً إلى إيمان (سيدة لديها متلازمة داون) وصُممت لراحة ذوي الاحتياجات الخاصة: ثابتة مع الحركة، ثبات محكم، لطيفة على البشرة، وسهلة التخلص دون غسيل لمقدّمي الرعاية.",
+      q5: "هل موني مناسبة لذوي الاحتياجات الخاصة؟", a5: "نعم! سُمّيت موني نسبةً إلى إيمان (فتاة لديها متلازمة داون) وصُممت لراحة ذوي الاحتياجات الخاصة: ثابتة مع الحركة، ثبات محكم، لطيفة على البشرة، وسهلة التخلص دون غسيل لمقدّمي الرعاية.",
       q6: "كم عدد القطع في العبوة وما هو السعر؟", a6: "تحتوي كل عبوة على 7 قطع بسعر 34.99 درهم. وعند طلب 3 عبوات أو أكثر (104.97 درهم لـ 3 عبوات) تحصلين على توصيل مجاني، مع إمكانية المزج بين مقاسي M–L و L–XL.",
       q7: "ما هي شهادات الجودة التي تحملها موني؟", a7: "تُصنع فوط موني لدى Foshan Yurun Sanitary Article Co., Ltd. وتحمل شهادات ISO 9001:2015 و ISO 14001 و CE (EN ISO 12625-8) وتسجيل منشأة FDA في الولايات المتحدة و SGS و MSDS.",
       q8: "هل تناسب موني الاستخدام النهاري والليلي؟", a8: "نعم! بفضل تغطية 360° ضد التسرب والقلب فائق الامتصاص والخامة القابلة للتنفس، تمنحكِ موني راحة وحماية طوال اليوم والليل.",
@@ -599,7 +599,7 @@ const MOONI_I18N = {
       eyebrow: "من نحن · لماذا موني؟",
       heading: "القصة وراء موني",
       intro: "من إلهام بطلتنا «موني» وإيقاع الطبيعة والقمر، نبتكر لكِ عناية تمنحكِ حرية الحركة وراحة البال في كل وقت — لأن راحتكِ لا تتجزأ.",
-      whyT: "سُمّيت نسبةً إلى إيمان («موني»)", whyB: "موني هو اللقب الذي تُنادى به إيمان، وهي سيدة لديها متلازمة داون. اسمها جزء من اسمنا، وكذلك عنايتنا بذوي الاحتياجات الخاصة ومقدّمي الرعاية — بتصميم حماية تبقى ثابتة مع الحركة، لطيفة على البشرة الحساسة، وسهلة التخلص دون غسيل.",
+      whyT: "سُمّيت نسبةً إلى إيمان («موني»)", whyB: "موني هو اللقب الذي تُنادى به إيمان، وهي فتاة لديها متلازمة داون. اسمها جزء من اسمنا، وكذلك عنايتنا بذوي الاحتياجات الخاصة ومقدّمي الرعاية — بتصميم حماية تبقى ثابتة مع الحركة، لطيفة على البشرة الحساسة، وسهلة التخلص دون غسيل.",
       missionT: "رسالتنا", missionB: "تقديم حماية مريحة وآمنة ومقاومة للحساسية بتغطية 360° ترافق كل امرأة في أيام التدفق الغزير والنوم الليلي وفترة النفاس ورعاية ذوي الاحتياجات الخاصة.",
       valuesT: "قيم العلامة التجارية",
       value1: "الراحة", value2: "الثقة", value3: "الرعاية الشاملة", value4: "الجودة المعتمدة", value5: "لطيفة على البشرة", value6: "راحة البال",

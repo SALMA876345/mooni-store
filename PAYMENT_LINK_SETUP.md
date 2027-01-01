@@ -4,7 +4,8 @@
 
 - **Live Storefront:** https://salma876345.github.io/mooni-store/
 - **Live Checkout Page:** https://salma876345.github.io/mooni-store/checkout.html
-- **Active Live Stripe Payment Link:** https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03
+- **Live Stripe Link (1–2 Packs + AED 25 UAE Delivery):** https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03
+- **Live Stripe Link (3+ Packs — FREE UAE Delivery):** https://buy.stripe.com/6oU5kC0yfaPt6Mo207dAk01
 - **Order & Invoice Email:** `mooni.hygine@gmail.com`
 - **Official WhatsApp:** `+971 54 476 2353`
 - **Business License:** Mooni FZC LLC · Sharjah Publishing City Free Zone · License No. `4426747.01`

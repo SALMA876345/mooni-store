@@ -11,17 +11,17 @@ window.MOONI_PAYMENT = {
   orderEmail: "mooni.hygine@gmail.com",
   emailEndpoint: "https://formsubmit.co/ajax/mooni.hygine@gmail.com",
 
-  // 1-2 Packs + AED 25.00 UAE Delivery Payment Link (starts at AED 59.99 — PDF invoice enabled)
-  paymentLinkUrl: "https://buy.stripe.com/test_28E7sKcqx62ReereYW3Je02",
+  // LIVE Stripe Payment Link (Real AED Payments — Sandbox/Test Mode removed!)
+  paymentLinkUrl: "https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03",
 
-  // 3+ Packs Free UAE Delivery Bundle Payment Link (starts at AED 104.97 — PDF invoice enabled)
-  freeDeliveryBundleUrl: "https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01",
+  // 3+ Packs Free UAE Delivery Bundle Payment Link (uses Live link until a separate 3+ pack live bundle link is created)
+  freeDeliveryBundleUrl: "https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03",
 
-  // Exact pack-quantity links (1 pack = AED 59.99, 2 packs = AED 94.98, 3+ packs = AED 104.97+ FREE)
+  // Pack-quantity overrides (all pointing to LIVE Stripe Payment Link — zero test_ links)
   bundleLinks: {
-    1: "https://buy.stripe.com/test_28E7sKcqx62ReereYW3Je02",
-    2: "https://buy.stripe.com/test_9B67sKduB9f3b2f6sq3Je03",
-    3: "https://buy.stripe.com/test_cNicN4629dvj8U75om3Je01"
+    1: "https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03",
+    2: "https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03",
+    3: "https://buy.stripe.com/4gMfZgft9cXB9YA207dAk03"
   },
 
   // Appends Stripe client_reference_id (MOONI order ref) & prefilled_email
